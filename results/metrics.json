@@ -1,0 +1,1838 @@
+{
+  "project": "transformer-distillation",
+  "title": "Transformer Knowledge Distillation",
+  "generated_at": "2026-12-10T22:43:31.454535Z",
+  "mode": "full",
+  "seed": 20261210,
+  "device": "mps",
+  "hardware": {
+    "system": "Darwin",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M3 Pro",
+    "model": "Mac15,6",
+    "cpu_count_logical": 11,
+    "memory_bytes": 19327352832,
+    "selected_device": "mps",
+    "accelerator_name": "Apple M3 Pro"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "datasets": "5.2.0",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "configuration": {
+    "mode": "full",
+    "seed": 20261210,
+    "teacher_name": "google/bert_uncased_L-4_H-512_A-8",
+    "tokenizer_name": "google/bert_uncased_L-4_H-512_A-8",
+    "teacher_pretrained": true,
+    "train_examples": 8192,
+    "eval_examples": 872,
+    "max_length": 64,
+    "batch_size": 32,
+    "eval_batch_size": 64,
+    "teacher_epochs": 3,
+    "student_epochs": 4,
+    "teacher_lr": 5e-05,
+    "student_lr": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "gradient_clip": 1.0,
+    "temperature": 4.0,
+    "alpha": 0.7,
+    "hidden_weight": 0.1,
+    "attention_weight": 10.0,
+    "latency_input_length": 32,
+    "latency_warmups": 5,
+    "latency_reps": 20,
+    "throughput_batch_size": 32,
+    "throughput_input_length": 32,
+    "throughput_warmups": 3,
+    "throughput_reps": 8,
+    "main_student": "l2h256",
+    "students": [
+      {
+        "name": "l2h128",
+        "num_layers": 2,
+        "hidden_size": 128,
+        "num_attention_heads": 2
+      },
+      {
+        "name": "l2h256",
+        "num_layers": 2,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      {
+        "name": "l4h256",
+        "num_layers": 4,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      }
+    ],
+    "sweep_temperatures": [
+      2.0,
+      4.0,
+      8.0
+    ],
+    "sweep_alphas": [
+      0.3,
+      0.7
+    ]
+  },
+  "dataset": {
+    "dataset": "nyu-mll/glue/sst2",
+    "tokenizer_name": "google/bert_uncased_L-4_H-512_A-8",
+    "train_examples_used": 8192,
+    "validation_examples_used": 872,
+    "train_source_rows": 67349,
+    "validation_source_rows": 872,
+    "train_fraction": 0.12163506510861334,
+    "validation_fraction": 1.0
+  },
+  "teacher": {
+    "name": "google/bert_uncased_L-4_H-512_A-8",
+    "pretrained": true,
+    "architecture": {
+      "num_layers": 4,
+      "hidden_size": 512,
+      "num_attention_heads": 8
+    },
+    "parameters": 28764674,
+    "trainable_parameters": 28764674,
+    "serialized_state_dict_bytes": 115087112,
+    "serialized_state_dict_mb": 109.75562286376953,
+    "evaluation": {
+      "accuracy": 0.8348623853211009,
+      "mean_loss": 0.41056673242411484,
+      "teacher_agreement": 1.0,
+      "num_examples": 872
+    },
+    "training_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.48265163437463343,
+        "dev_accuracy": 0.8256880733944955,
+        "mean_components": {
+          "total": 0.48265163437463343,
+          "ce": 0.48265163437463343,
+          "logit_kd": 0.0,
+          "hidden": 0.0,
+          "attention": 0.0
+        }
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.27870665182126686,
+        "dev_accuracy": 0.8348623853211009,
+        "mean_components": {
+          "total": 0.27870665182126686,
+          "ce": 0.27870665182126686,
+          "logit_kd": 0.0,
+          "hidden": 0.0,
+          "attention": 0.0
+        }
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.18683653224434238,
+        "dev_accuracy": 0.8348623853211009,
+        "mean_components": {
+          "total": 0.18683653224434238,
+          "ce": 0.18683653224434238,
+          "logit_kd": 0.0,
+          "hidden": 0.0,
+          "attention": 0.0
+        }
+      }
+    ],
+    "training_wall_time_seconds": 63.69113287499931,
+    "best_epoch": 2,
+    "best_dev_accuracy_during_training": 0.8348623853211009
+  },
+  "student_runs": [
+    {
+      "student": "l2h128",
+      "student_label": "L2-H128",
+      "architecture": {
+        "name": "l2h128",
+        "num_layers": 2,
+        "hidden_size": 128,
+        "num_attention_heads": 2
+      },
+      "method": "ce",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261210,
+      "parameters": 4337026,
+      "trainable_parameters": 4337026,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 17363880,
+      "serialized_state_dict_mb": 16.559486389160156,
+      "evaluation": {
+        "accuracy": 0.7798165137614679,
+        "mean_loss": 0.5807757355751247,
+        "teacher_agreement": 0.8119266055045872,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6040868430864066,
+          "dev_accuracy": 0.768348623853211,
+          "mean_components": {
+            "total": 0.6040868430864066,
+            "ce": 0.6040868430864066,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3020478860998992,
+          "dev_accuracy": 0.7786697247706422,
+          "mean_components": {
+            "total": 0.3020478860998992,
+            "ce": 0.3020478860998992,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.16580342407542048,
+          "dev_accuracy": 0.7798165137614679,
+          "mean_components": {
+            "total": 0.16580342407542048,
+            "ce": 0.16580342407542048,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.10539824117222452,
+          "dev_accuracy": 0.7717889908256881,
+          "mean_components": {
+            "total": 0.10539824117222452,
+            "ce": 0.10539824117222452,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 25.99073341699841,
+      "best_epoch": 3,
+      "best_dev_accuracy_during_training": 0.7798165137614679
+    },
+    {
+      "student": "l2h128",
+      "student_label": "L2-H128",
+      "architecture": {
+        "name": "l2h128",
+        "num_layers": 2,
+        "hidden_size": 128,
+        "num_attention_heads": 2
+      },
+      "method": "logit",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "run_seed": 20261210,
+      "parameters": 4337026,
+      "trainable_parameters": 4337026,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 17363880,
+      "serialized_state_dict_mb": 16.559486389160156,
+      "evaluation": {
+        "accuracy": 0.7993119266055045,
+        "mean_loss": 0.5025642683746618,
+        "teacher_agreement": 0.8497706422018348,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8760500511853024,
+          "dev_accuracy": 0.768348623853211,
+          "mean_components": {
+            "total": 0.8760500511853024,
+            "ce": 0.6290470748208463,
+            "logit_kd": 0.981908472138457,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.29653461163979955,
+          "dev_accuracy": 0.7798165137614679,
+          "mean_components": {
+            "total": 0.29653461163979955,
+            "ce": 0.3204734209284652,
+            "logit_kd": 0.2862751192005817,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.16388447584176902,
+          "dev_accuracy": 0.7935779816513762,
+          "mean_components": {
+            "total": 0.16388447584176902,
+            "ce": 0.22153079757117666,
+            "logit_kd": 0.13917890677112155,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1083873269308242,
+          "dev_accuracy": 0.7993119266055045,
+          "mean_components": {
+            "total": 0.1083873269308242,
+            "ce": 0.17433143038942944,
+            "logit_kd": 0.08012556660105474,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 27.818659958000353,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7993119266055045
+    },
+    {
+      "student": "l2h128",
+      "student_label": "L2-H128",
+      "architecture": {
+        "name": "l2h128",
+        "num_layers": 2,
+        "hidden_size": 128,
+        "num_attention_heads": 2
+      },
+      "method": "hidden",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261210,
+      "parameters": 4337026,
+      "trainable_parameters": 4337026,
+      "projection_parameters": 132096,
+      "serialized_state_dict_bytes": 17363880,
+      "serialized_state_dict_mb": 16.559486389160156,
+      "evaluation": {
+        "accuracy": 0.7901376146788991,
+        "mean_loss": 0.47278070668561745,
+        "teacher_agreement": 0.8245412844036697,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7323248878819868,
+          "dev_accuracy": 0.7018348623853211,
+          "mean_components": {
+            "total": 0.7323248878819868,
+            "ce": 0.6683974631596357,
+            "logit_kd": 0.0,
+            "hidden": 0.6392742312746122,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.43416607985273004,
+          "dev_accuracy": 0.7901376146788991,
+          "mean_components": {
+            "total": 0.43416607985273004,
+            "ce": 0.3849311295780353,
+            "logit_kd": 0.0,
+            "hidden": 0.4923494855174795,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.24371098849223927,
+          "dev_accuracy": 0.7821100917431193,
+          "mean_components": {
+            "total": 0.24371098849223927,
+            "ce": 0.19811160561221186,
+            "logit_kd": 0.0,
+            "hidden": 0.45599382335785776,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1696662862377707,
+          "dev_accuracy": 0.7729357798165137,
+          "mean_components": {
+            "total": 0.1696662862377707,
+            "ce": 0.12509628449333832,
+            "logit_kd": 0.0,
+            "hidden": 0.4457000067923218,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 31.524084958997264,
+      "best_epoch": 2,
+      "best_dev_accuracy_during_training": 0.7901376146788991
+    },
+    {
+      "student": "l2h128",
+      "student_label": "L2-H128",
+      "architecture": {
+        "name": "l2h128",
+        "num_layers": 2,
+        "hidden_size": 128,
+        "num_attention_heads": 2
+      },
+      "method": "attention",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261210,
+      "parameters": 4337026,
+      "trainable_parameters": 4337026,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 17363880,
+      "serialized_state_dict_mb": 16.559486389160156,
+      "evaluation": {
+        "accuracy": 0.786697247706422,
+        "mean_loss": 0.7209404346046098,
+        "teacher_agreement": 0.8142201834862385,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7204887898406014,
+          "dev_accuracy": 0.7327981651376146,
+          "mean_components": {
+            "total": 0.7204887898406014,
+            "ce": 0.6400690930895507,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.008041969419537054
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3943125488003716,
+          "dev_accuracy": 0.783256880733945,
+          "mean_components": {
+            "total": 0.3943125488003716,
+            "ce": 0.33758873303304426,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0056723815227996965
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.23273915541358292,
+          "dev_accuracy": 0.7844036697247706,
+          "mean_components": {
+            "total": 0.23273915541358292,
+            "ce": 0.17822247916774359,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.005451667585020914
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.16724997470737435,
+          "dev_accuracy": 0.786697247706422,
+          "mean_components": {
+            "total": 0.16724997470737435,
+            "ce": 0.114425641240814,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.005282433375214168
+          }
+        }
+      ],
+      "training_wall_time_seconds": 30.927909834001184,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.786697247706422
+    },
+    {
+      "student": "l2h128",
+      "student_label": "L2-H128",
+      "architecture": {
+        "name": "l2h128",
+        "num_layers": 2,
+        "hidden_size": 128,
+        "num_attention_heads": 2
+      },
+      "method": "combined",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "run_seed": 20261210,
+      "parameters": 4337026,
+      "trainable_parameters": 4337026,
+      "projection_parameters": 132096,
+      "serialized_state_dict_bytes": 17363880,
+      "serialized_state_dict_mb": 16.559486389160156,
+      "evaluation": {
+        "accuracy": 0.7981651376146789,
+        "mean_loss": 0.4787492402102969,
+        "teacher_agreement": 0.8463302752293578,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.228240076219663,
+          "dev_accuracy": 0.7259174311926605,
+          "mean_components": {
+            "total": 1.228240076219663,
+            "ce": 0.7054057443747297,
+            "logit_kd": 1.2434039618819952,
+            "hidden": 0.648712613619864,
+            "attention": 0.008136431969433033
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.5800821714801714,
+          "dev_accuracy": 0.7855504587155964,
+          "mean_components": {
+            "total": 0.5800821714801714,
+            "ce": 0.4228721320396289,
+            "logit_kd": 0.48514331120532006,
+            "hidden": 0.5173122507985681,
+            "attention": 0.006188898877553584
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.29862348054302856,
+          "dev_accuracy": 0.7981651376146789,
+          "mean_components": {
+            "total": 0.29862348054302856,
+            "ce": 0.24859669282159302,
+            "logit_kd": 0.17323342020972632,
+            "hidden": 0.46575733576901257,
+            "attention": 0.00562053433213805
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.22339590653427877,
+          "dev_accuracy": 0.7970183486238532,
+          "mean_components": {
+            "total": 0.22339590653427877,
+            "ce": 0.1907333978015231,
+            "logit_kd": 0.09682291347417049,
+            "hidden": 0.449938956880942,
+            "attention": 0.005340595007055526
+          }
+        }
+      ],
+      "training_wall_time_seconds": 26.681179582999903,
+      "best_epoch": 3,
+      "best_dev_accuracy_during_training": 0.7981651376146789
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "architecture": {
+        "name": "l2h256",
+        "num_layers": 2,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "ce",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261311,
+      "parameters": 9493250,
+      "trainable_parameters": 9493250,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 37988904,
+      "serialized_state_dict_mb": 36.229042053222656,
+      "evaluation": {
+        "accuracy": 0.7809633027522935,
+        "mean_loss": 0.7863800525665283,
+        "teacher_agreement": 0.8038990825688074,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.5834096212638542,
+          "dev_accuracy": 0.7522935779816514,
+          "mean_components": {
+            "total": 0.5834096212638542,
+            "ce": 0.5834096212638542,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.29000489140162244,
+          "dev_accuracy": 0.7740825688073395,
+          "mean_components": {
+            "total": 0.29000489140162244,
+            "ce": 0.29000489140162244,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.14557613625220256,
+          "dev_accuracy": 0.7729357798165137,
+          "mean_components": {
+            "total": 0.14557613625220256,
+            "ce": 0.14557613625220256,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.08000821998393803,
+          "dev_accuracy": 0.7809633027522935,
+          "mean_components": {
+            "total": 0.08000821998393803,
+            "ce": 0.08000821998393803,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 29.012473417002184,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7809633027522935
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "architecture": {
+        "name": "l2h256",
+        "num_layers": 2,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "logit",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "run_seed": 20261311,
+      "parameters": 9493250,
+      "trainable_parameters": 9493250,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 37988904,
+      "serialized_state_dict_mb": 36.229042053222656,
+      "evaluation": {
+        "accuracy": 0.7958715596330275,
+        "mean_loss": 0.5127970188035877,
+        "teacher_agreement": 0.8440366972477065,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8099092879565433,
+          "dev_accuracy": 0.7488532110091743,
+          "mean_components": {
+            "total": 0.8099092879565433,
+            "ce": 0.5991275073611178,
+            "logit_kd": 0.900244343385566,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.26574213012645487,
+          "dev_accuracy": 0.7786697247706422,
+          "mean_components": {
+            "total": 0.26574213012645487,
+            "ce": 0.30596386951219756,
+            "logit_kd": 0.2485042406769935,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.14244892810529564,
+          "dev_accuracy": 0.7844036697247706,
+          "mean_components": {
+            "total": 0.14244892810529564,
+            "ce": 0.2015138525312068,
+            "logit_kd": 0.11713538656476885,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.09330501305521466,
+          "dev_accuracy": 0.7958715596330275,
+          "mean_components": {
+            "total": 0.09330501305521466,
+            "ce": 0.1619604169318336,
+            "logit_kd": 0.06388126692036167,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 28.4555321250009,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7958715596330275
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "architecture": {
+        "name": "l2h256",
+        "num_layers": 2,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "hidden",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261311,
+      "parameters": 9493250,
+      "trainable_parameters": 9493250,
+      "projection_parameters": 263168,
+      "serialized_state_dict_bytes": 37988904,
+      "serialized_state_dict_mb": 36.229042053222656,
+      "evaluation": {
+        "accuracy": 0.7694954128440367,
+        "mean_loss": 0.7399455210484496,
+        "teacher_agreement": 0.8061926605504587,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6660231502028182,
+          "dev_accuracy": 0.7155963302752294,
+          "mean_components": {
+            "total": 0.6660231502028182,
+            "ce": 0.6051434627734125,
+            "logit_kd": 0.0,
+            "hidden": 0.6087968673091382,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.35510344099020585,
+          "dev_accuracy": 0.7614678899082569,
+          "mean_components": {
+            "total": 0.35510344099020585,
+            "ce": 0.3087061414553318,
+            "logit_kd": 0.0,
+            "hidden": 0.4639729936607182,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.20255869497486856,
+          "dev_accuracy": 0.768348623853211,
+          "mean_components": {
+            "total": 0.20255869497486856,
+            "ce": 0.15883940381900175,
+            "logit_kd": 0.0,
+            "hidden": 0.4371929073240608,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1352726077893749,
+          "dev_accuracy": 0.7694954128440367,
+          "mean_components": {
+            "total": 0.1352726077893749,
+            "ce": 0.09244733187915699,
+            "logit_kd": 0.0,
+            "hidden": 0.42825275007635355,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 29.955268540998077,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7694954128440367
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "architecture": {
+        "name": "l2h256",
+        "num_layers": 2,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "attention",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261311,
+      "parameters": 9493250,
+      "trainable_parameters": 9493250,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 37988904,
+      "serialized_state_dict_mb": 36.229042053222656,
+      "evaluation": {
+        "accuracy": 0.7786697247706422,
+        "mean_loss": 0.7559695243835449,
+        "teacher_agreement": 0.8130733944954128,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6651035903487355,
+          "dev_accuracy": 0.7717889908256881,
+          "mean_components": {
+            "total": 0.6651035903487355,
+            "ce": 0.5950697894440964,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.007003380062087672
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.34584324416937307,
+          "dev_accuracy": 0.7637614678899083,
+          "mean_components": {
+            "total": 0.34584324416937307,
+            "ce": 0.2984164457593579,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.004742679840092023
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.19740347207698505,
+          "dev_accuracy": 0.7775229357798165,
+          "mean_components": {
+            "total": 0.19740347207698505,
+            "ce": 0.1538377108918212,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.004356576172085624
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1283626319054747,
+          "dev_accuracy": 0.7786697247706422,
+          "mean_components": {
+            "total": 0.1283626319054747,
+            "ce": 0.08791911976368283,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.004044351175252814
+          }
+        }
+      ],
+      "training_wall_time_seconds": 93.59586295799818,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7786697247706422
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "architecture": {
+        "name": "l2h256",
+        "num_layers": 2,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "combined",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "run_seed": 20261311,
+      "parameters": 9493250,
+      "trainable_parameters": 9493250,
+      "projection_parameters": 263168,
+      "serialized_state_dict_bytes": 37988904,
+      "serialized_state_dict_mb": 36.229042053222656,
+      "evaluation": {
+        "accuracy": 0.7912844036697247,
+        "mean_loss": 0.5123435138562403,
+        "teacher_agreement": 0.841743119266055,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9721316331997514,
+          "dev_accuracy": 0.7649082568807339,
+          "mean_components": {
+            "total": 0.9721316331997514,
+            "ce": 0.6092378260800615,
+            "logit_kd": 0.93725832097698,
+            "hidden": 0.6204915072303265,
+            "attention": 0.007123031189166795
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3706774539896287,
+          "dev_accuracy": 0.7821100917431193,
+          "mean_components": {
+            "total": 0.3706774539896287,
+            "ce": 0.3113210072624497,
+            "logit_kd": 0.26183543412480503,
+            "hidden": 0.4591744161443785,
+            "attention": 0.004807890549272997
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.23576809384394437,
+          "dev_accuracy": 0.7912844036697247,
+          "mean_components": {
+            "total": 0.23576809384394437,
+            "ce": 0.21219541094615124,
+            "logit_kd": 0.12305042563821189,
+            "hidden": 0.4261426895391196,
+            "attention": 0.004335990181516536
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.18155331161688082,
+          "dev_accuracy": 0.7901376146788991,
+          "mean_components": {
+            "total": 0.18155331161688082,
+            "ce": 0.1684585215843981,
+            "logit_kd": 0.07085486745927483,
+            "hidden": 0.4101749170804396,
+            "attention": 0.0040399854033239535
+          }
+        }
+      ],
+      "training_wall_time_seconds": 52.30383958300081,
+      "best_epoch": 3,
+      "best_dev_accuracy_during_training": 0.7912844036697247
+    },
+    {
+      "student": "l4h256",
+      "student_label": "L4-H256",
+      "architecture": {
+        "name": "l4h256",
+        "num_layers": 4,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "ce",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261412,
+      "parameters": 11072770,
+      "trainable_parameters": 11072770,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 44319496,
+      "serialized_state_dict_mb": 42.26636505126953,
+      "evaluation": {
+        "accuracy": 0.7568807339449541,
+        "mean_loss": 0.76922532396579,
+        "teacher_agreement": 0.7844036697247706,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6015248483745381,
+          "dev_accuracy": 0.7408256880733946,
+          "mean_components": {
+            "total": 0.6015248483745381,
+            "ce": 0.6015248483745381,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.31136098370188847,
+          "dev_accuracy": 0.7557339449541285,
+          "mean_components": {
+            "total": 0.31136098370188847,
+            "ce": 0.31136098370188847,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.17462773320585256,
+          "dev_accuracy": 0.7557339449541285,
+          "mean_components": {
+            "total": 0.17462773320585256,
+            "ce": 0.17462773320585256,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.10052544499194482,
+          "dev_accuracy": 0.7568807339449541,
+          "mean_components": {
+            "total": 0.10052544499194482,
+            "ce": 0.10052544499194482,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 32.58398124999803,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7568807339449541
+    },
+    {
+      "student": "l4h256",
+      "student_label": "L4-H256",
+      "architecture": {
+        "name": "l4h256",
+        "num_layers": 4,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "logit",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "run_seed": 20261412,
+      "parameters": 11072770,
+      "trainable_parameters": 11072770,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 44319496,
+      "serialized_state_dict_mb": 42.26636505126953,
+      "evaluation": {
+        "accuracy": 0.7786697247706422,
+        "mean_loss": 0.5347710311959643,
+        "teacher_agreement": 0.8245412844036697,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8340483118081465,
+          "dev_accuracy": 0.7041284403669725,
+          "mean_components": {
+            "total": 0.8340483118081465,
+            "ce": 0.6238196349004284,
+            "logit_kd": 0.9241463196231052,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.30351756085292436,
+          "dev_accuracy": 0.7649082568807339,
+          "mean_components": {
+            "total": 0.30351756085292436,
+            "ce": 0.3284251409058925,
+            "logit_kd": 0.2928428807936143,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.15297814531368203,
+          "dev_accuracy": 0.7786697247706422,
+          "mean_components": {
+            "total": 0.15297814531368203,
+            "ce": 0.21013727506215218,
+            "logit_kd": 0.12848137348191813,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.09663467982318252,
+          "dev_accuracy": 0.7752293577981652,
+          "mean_components": {
+            "total": 0.09663467982318252,
+            "ce": 0.16449015327089,
+            "logit_kd": 0.06755376092041843,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 40.868301333001,
+      "best_epoch": 3,
+      "best_dev_accuracy_during_training": 0.7786697247706422
+    },
+    {
+      "student": "l4h256",
+      "student_label": "L4-H256",
+      "architecture": {
+        "name": "l4h256",
+        "num_layers": 4,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "hidden",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261412,
+      "parameters": 11072770,
+      "trainable_parameters": 11072770,
+      "projection_parameters": 526336,
+      "serialized_state_dict_bytes": 44319496,
+      "serialized_state_dict_mb": 42.26636505126953,
+      "evaluation": {
+        "accuracy": 0.7844036697247706,
+        "mean_loss": 0.6535254771556329,
+        "teacher_agreement": 0.8119266055045872,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7227063503814861,
+          "dev_accuracy": 0.7041284403669725,
+          "mean_components": {
+            "total": 0.7227063503814861,
+            "ce": 0.6531037637032568,
+            "logit_kd": 0.0,
+            "hidden": 0.6960258815670386,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.4392526110750623,
+          "dev_accuracy": 0.7740825688073395,
+          "mean_components": {
+            "total": 0.4392526110750623,
+            "ce": 0.3829356954956893,
+            "logit_kd": 0.0,
+            "hidden": 0.5631691594608128,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.25576841666770633,
+          "dev_accuracy": 0.7786697247706422,
+          "mean_components": {
+            "total": 0.25576841666770633,
+            "ce": 0.20470503386604832,
+            "logit_kd": 0.0,
+            "hidden": 0.5106338177574798,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.17041258826793637,
+          "dev_accuracy": 0.7844036697247706,
+          "mean_components": {
+            "total": 0.17041258826793637,
+            "ce": 0.12104333237220999,
+            "logit_kd": 0.0,
+            "hidden": 0.4936925512738526,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 60.102839416998904,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7844036697247706
+    },
+    {
+      "student": "l4h256",
+      "student_label": "L4-H256",
+      "architecture": {
+        "name": "l4h256",
+        "num_layers": 4,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "attention",
+      "temperature": 0.0,
+      "alpha": 0.0,
+      "run_seed": 20261412,
+      "parameters": 11072770,
+      "trainable_parameters": 11072770,
+      "projection_parameters": 0,
+      "serialized_state_dict_bytes": 44319496,
+      "serialized_state_dict_mb": 42.26636505126953,
+      "evaluation": {
+        "accuracy": 0.7821100917431193,
+        "mean_loss": 0.5141083100520143,
+        "teacher_agreement": 0.8119266055045872,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6806135922670364,
+          "dev_accuracy": 0.7740825688073395,
+          "mean_components": {
+            "total": 0.6806135922670364,
+            "ce": 0.614216334419325,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.006639725848344824
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3612542388145812,
+          "dev_accuracy": 0.7821100917431193,
+          "mean_components": {
+            "total": 0.3612542388145812,
+            "ce": 0.3121248070092406,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.004912943134968373
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2042082383413799,
+          "dev_accuracy": 0.7763761467889908,
+          "mean_components": {
+            "total": 0.2042082383413799,
+            "ce": 0.1613145824012463,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.004289365563636238
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.127597885162686,
+          "dev_accuracy": 0.7775229357798165,
+          "mean_components": {
+            "total": 0.127597885162686,
+            "ce": 0.08775329161289847,
+            "logit_kd": 0.0,
+            "hidden": 0.0,
+            "attention": 0.003984459351613623
+          }
+        }
+      ],
+      "training_wall_time_seconds": 179.53354087499974,
+      "best_epoch": 2,
+      "best_dev_accuracy_during_training": 0.7821100917431193
+    },
+    {
+      "student": "l4h256",
+      "student_label": "L4-H256",
+      "architecture": {
+        "name": "l4h256",
+        "num_layers": 4,
+        "hidden_size": 256,
+        "num_attention_heads": 4
+      },
+      "method": "combined",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "run_seed": 20261412,
+      "parameters": 11072770,
+      "trainable_parameters": 11072770,
+      "projection_parameters": 526336,
+      "serialized_state_dict_bytes": 44319496,
+      "serialized_state_dict_mb": 42.26636505126953,
+      "evaluation": {
+        "accuracy": 0.7935779816513762,
+        "mean_loss": 0.4930478192250663,
+        "teacher_agreement": 0.8394495412844036,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9522127431118861,
+          "dev_accuracy": 0.7672018348623854,
+          "mean_components": {
+            "total": 0.9522127431118861,
+            "ce": 0.6032359735690989,
+            "logit_kd": 0.9024466517148539,
+            "hidden": 0.7015491992933676,
+            "attention": 0.006937437422948278
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.39161220530513674,
+          "dev_accuracy": 0.7603211009174312,
+          "mean_components": {
+            "total": 0.39161220530513674,
+            "ce": 0.31921370002964977,
+            "logit_kd": 0.27635751193156466,
+            "hidden": 0.5223569688387215,
+            "attention": 0.005016213828184846
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.24698333733249456,
+          "dev_accuracy": 0.7889908256880734,
+          "mean_components": {
+            "total": 0.24698333733249456,
+            "ce": 0.2188209348532837,
+            "logit_kd": 0.1275884966016747,
+            "hidden": 0.48139452980831265,
+            "attention": 0.004388565384033427
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.18658758580568247,
+          "dev_accuracy": 0.7935779816513762,
+          "mean_components": {
+            "total": 0.18658758580568247,
+            "ce": 0.16943930477282265,
+            "logit_kd": 0.07193137050489895,
+            "hidden": 0.4597375267185271,
+            "attention": 0.003943008017358807
+          }
+        }
+      ],
+      "training_wall_time_seconds": 145.6663377090008,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7935779816513762
+    }
+  ],
+  "temperature_alpha_sweep": [
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "method": "logit",
+      "temperature": 2.0,
+      "alpha": 0.3,
+      "evaluation": {
+        "accuracy": 0.7947247706422018,
+        "mean_loss": 0.5094783984193014,
+        "teacher_agreement": 0.838302752293578,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.610311369644478,
+          "dev_accuracy": 0.7614678899082569,
+          "mean_components": {
+            "total": 0.610311369644478,
+            "ce": 0.5726483839098364,
+            "logit_kd": 0.6981916599906981,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.26283715189492796,
+          "dev_accuracy": 0.7672018348623854,
+          "mean_components": {
+            "total": 0.26283715189492796,
+            "ce": 0.27821679928456433,
+            "logit_kd": 0.2269513083738275,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.15050408866954967,
+          "dev_accuracy": 0.7844036697247706,
+          "mean_components": {
+            "total": 0.15050408866954967,
+            "ce": 0.15653195715276524,
+            "logit_kd": 0.13643906169454567,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.1058922435840941,
+          "dev_accuracy": 0.7947247706422018,
+          "mean_components": {
+            "total": 0.1058922435840941,
+            "ce": 0.10431237674492877,
+            "logit_kd": 0.1095785989164142,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 100.23685283400118,
+      "reused_main_logit_run": false,
+      "run_seed": 20261311,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7947247706422018
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "method": "logit",
+      "temperature": 4.0,
+      "alpha": 0.3,
+      "evaluation": {
+        "accuracy": 0.7844036697247706,
+        "mean_loss": 0.5310900101967908,
+        "teacher_agreement": 0.8211009174311926,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6940933675505221,
+          "dev_accuracy": 0.7660550458715596,
+          "mean_components": {
+            "total": 0.6940933675505221,
+            "ce": 0.5901102512143552,
+            "logit_kd": 0.936720623052679,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.2854110853513703,
+          "dev_accuracy": 0.7763761467889908,
+          "mean_components": {
+            "total": 0.2854110853513703,
+            "ce": 0.2849081384629244,
+            "logit_kd": 0.28658462379826233,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.16141042213712353,
+          "dev_accuracy": 0.7752293577981652,
+          "mean_components": {
+            "total": 0.16141042213712353,
+            "ce": 0.16364317139232298,
+            "logit_kd": 0.15620067360578105,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.11290608340641484,
+          "dev_accuracy": 0.7844036697247706,
+          "mean_components": {
+            "total": 0.11290608340641484,
+            "ce": 0.10828207468875917,
+            "logit_kd": 0.12369543695240282,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 60.202097708999645,
+      "reused_main_logit_run": false,
+      "run_seed": 20261311,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7844036697247706
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "method": "logit",
+      "temperature": 8.0,
+      "alpha": 0.3,
+      "evaluation": {
+        "accuracy": 0.786697247706422,
+        "mean_loss": 0.5255307473173929,
+        "teacher_agreement": 0.8394495412844036,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.7165339899947867,
+          "dev_accuracy": 0.7224770642201835,
+          "mean_components": {
+            "total": 0.7165339899947867,
+            "ce": 0.5869121653959155,
+            "logit_kd": 1.0189848963636905,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.2932727180013899,
+          "dev_accuracy": 0.786697247706422,
+          "mean_components": {
+            "total": 0.2932727180013899,
+            "ce": 0.2867753296450246,
+            "logit_kd": 0.30843329010531306,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.16463614809617866,
+          "dev_accuracy": 0.7752293577981652,
+          "mean_components": {
+            "total": 0.16463614809617866,
+            "ce": 0.16500548836484086,
+            "logit_kd": 0.16377435508184135,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.11444814580318052,
+          "dev_accuracy": 0.7809633027522935,
+          "mean_components": {
+            "total": 0.11444814580318052,
+            "ce": 0.10865594871575013,
+            "logit_kd": 0.12796327064279467,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 51.550236416998814,
+      "reused_main_logit_run": false,
+      "run_seed": 20261311,
+      "best_epoch": 2,
+      "best_dev_accuracy_during_training": 0.786697247706422
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "method": "logit",
+      "temperature": 2.0,
+      "alpha": 0.7,
+      "evaluation": {
+        "accuracy": 0.7935779816513762,
+        "mean_loss": 0.5065047544076902,
+        "teacher_agreement": 0.8325688073394495,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6679865542100742,
+          "dev_accuracy": 0.7568807339449541,
+          "mean_components": {
+            "total": 0.6679865542100742,
+            "ce": 0.5865730465739034,
+            "logit_kd": 0.7028780615073629,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.24419330930686556,
+          "dev_accuracy": 0.768348623853211,
+          "mean_components": {
+            "total": 0.24419330930686556,
+            "ce": 0.3074625277367886,
+            "logit_kd": 0.21707792840607,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.12685677222907543,
+          "dev_accuracy": 0.7935779816513762,
+          "mean_components": {
+            "total": 0.12685677222907543,
+            "ce": 0.20132497034501284,
+            "logit_kd": 0.09494182796333916,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.08635080844396725,
+          "dev_accuracy": 0.7901376146788991,
+          "mean_components": {
+            "total": 0.08635080844396725,
+            "ce": 0.1591826537187444,
+            "logit_kd": 0.05513715876804781,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 65.29354895900178,
+      "reused_main_logit_run": false,
+      "run_seed": 20261311,
+      "best_epoch": 3,
+      "best_dev_accuracy_during_training": 0.7935779816513762
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "method": "logit",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "evaluation": {
+        "accuracy": 0.7958715596330275,
+        "mean_loss": 0.5127970188035877,
+        "teacher_agreement": 0.8440366972477065,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.8099092879565433,
+          "dev_accuracy": 0.7488532110091743,
+          "mean_components": {
+            "total": 0.8099092879565433,
+            "ce": 0.5991275073611178,
+            "logit_kd": 0.900244343385566,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.26574213012645487,
+          "dev_accuracy": 0.7786697247706422,
+          "mean_components": {
+            "total": 0.26574213012645487,
+            "ce": 0.30596386951219756,
+            "logit_kd": 0.2485042406769935,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.14244892810529564,
+          "dev_accuracy": 0.7844036697247706,
+          "mean_components": {
+            "total": 0.14244892810529564,
+            "ce": 0.2015138525312068,
+            "logit_kd": 0.11713538656476885,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.09330501305521466,
+          "dev_accuracy": 0.7958715596330275,
+          "mean_components": {
+            "total": 0.09330501305521466,
+            "ce": 0.1619604169318336,
+            "logit_kd": 0.06388126692036167,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 28.4555321250009,
+      "reused_main_logit_run": true,
+      "run_seed": 20261311,
+      "best_epoch": 4,
+      "best_dev_accuracy_during_training": 0.7958715596330275
+    },
+    {
+      "student": "l2h256",
+      "student_label": "L2-H256",
+      "method": "logit",
+      "temperature": 8.0,
+      "alpha": 0.7,
+      "evaluation": {
+        "accuracy": 0.7993119266055045,
+        "mean_loss": 0.5219692549574266,
+        "teacher_agreement": 0.8428899082568807,
+        "num_examples": 872
+      },
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.877481845789589,
+          "dev_accuracy": 0.7649082568807339,
+          "mean_components": {
+            "total": 0.877481845789589,
+            "ce": 0.6181378345936537,
+            "logit_kd": 0.9886292876908556,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.28952789067989215,
+          "dev_accuracy": 0.7798165137614679,
+          "mean_components": {
+            "total": 0.28952789067989215,
+            "ce": 0.3118358251231257,
+            "logit_kd": 0.27996734622865915,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.14975091285305098,
+          "dev_accuracy": 0.7993119266055045,
+          "mean_components": {
+            "total": 0.14975091285305098,
+            "ce": 0.2048118076781975,
+            "logit_kd": 0.126153385033831,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.0982969021279132,
+          "dev_accuracy": 0.7970183486238532,
+          "mean_components": {
+            "total": 0.0982969021279132,
+            "ce": 0.16627620470535476,
+            "logit_kd": 0.06916291336528957,
+            "hidden": 0.0,
+            "attention": 0.0
+          }
+        }
+      ],
+      "training_wall_time_seconds": 70.78489429100227,
+      "reused_main_logit_run": false,
+      "run_seed": 20261311,
+      "best_epoch": 3,
+      "best_dev_accuracy_during_training": 0.7993119266055045
+    }
+  ],
+  "inference_benchmarks": [
+    {
+      "name": "l2h128",
+      "label": "L2-H128",
+      "parameters": 4337026,
+      "trainable_parameters": 4337026,
+      "serialized_state_dict_bytes": 17363880,
+      "serialized_state_dict_mb": 16.559486389160156,
+      "cpu_latency": {
+        "median_ms": 0.5199585011723684,
+        "mean_ms": 0.521587499861198,
+        "min_ms": 0.4811250000784639,
+        "max_ms": 0.5941659983363934,
+        "repetitions": 20,
+        "sequence_length": 32
+      },
+      "accelerator_throughput": {
+        "examples_per_second": 18953.251879433767,
+        "batches_per_second": 592.2891212323052,
+        "batch_size": 32,
+        "sequence_length": 32,
+        "repetitions": 8,
+        "device": "mps"
+      }
+    },
+    {
+      "name": "l2h256",
+      "label": "L2-H256",
+      "parameters": 9493250,
+      "trainable_parameters": 9493250,
+      "serialized_state_dict_bytes": 37988904,
+      "serialized_state_dict_mb": 36.229042053222656,
+      "cpu_latency": {
+        "median_ms": 1.1309794990665978,
+        "mean_ms": 1.7633083996770438,
+        "min_ms": 0.8246659999713302,
+        "max_ms": 4.846624997298932,
+        "repetitions": 20,
+        "sequence_length": 32
+      },
+      "accelerator_throughput": {
+        "examples_per_second": 10521.232546401146,
+        "batches_per_second": 328.7885170750358,
+        "batch_size": 32,
+        "sequence_length": 32,
+        "repetitions": 8,
+        "device": "mps"
+      }
+    },
+    {
+      "name": "l4h256",
+      "label": "L4-H256",
+      "parameters": 11072770,
+      "trainable_parameters": 11072770,
+      "serialized_state_dict_bytes": 44319496,
+      "serialized_state_dict_mb": 42.26636505126953,
+      "cpu_latency": {
+        "median_ms": 1.6223334987444105,
+        "mean_ms": 1.898666650231462,
+        "min_ms": 1.4545410012942739,
+        "max_ms": 3.4427919999870937,
+        "repetitions": 20,
+        "sequence_length": 32
+      },
+      "accelerator_throughput": {
+        "examples_per_second": 6704.086116421386,
+        "batches_per_second": 209.5026911381683,
+        "batch_size": 32,
+        "sequence_length": 32,
+        "repetitions": 8,
+        "device": "mps"
+      }
+    },
+    {
+      "name": "teacher",
+      "label": "teacher L4-H512",
+      "parameters": 28764674,
+      "trainable_parameters": 28764674,
+      "serialized_state_dict_bytes": 115087112,
+      "serialized_state_dict_mb": 109.75562286376953,
+      "cpu_latency": {
+        "median_ms": 4.073228999914136,
+        "mean_ms": 3.9744874000462005,
+        "min_ms": 3.3917919972736854,
+        "max_ms": 4.657999998016749,
+        "repetitions": 20,
+        "sequence_length": 32
+      },
+      "accelerator_throughput": {
+        "examples_per_second": 2326.109672415127,
+        "batches_per_second": 72.69092726297272,
+        "batch_size": 32,
+        "sequence_length": 32,
+        "repetitions": 8,
+        "device": "mps"
+      }
+    }
+  ],
+  "wall_time_seconds": 1306.750476000001
+}

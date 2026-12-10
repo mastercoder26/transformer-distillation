@@ -1,0 +1,397 @@
+{
+  "project": "transformer-distillation",
+  "title": "Transformer Knowledge Distillation",
+  "generated_at": "2026-12-10T22:45:27.060723Z",
+  "panels": [
+    {
+      "kind": "bar",
+      "title": "(a) Dev accuracy by distillation method",
+      "x_label": "Method (l2h256 student)",
+      "y_label": "SST-2 dev accuracy (%)",
+      "groups": [
+        "CE only",
+        "Logit KD",
+        "Hidden KD",
+        "Attention KD",
+        "Combined KD"
+      ],
+      "series": [
+        {
+          "name": "student",
+          "values": [
+            78.1,
+            79.59,
+            76.95,
+            77.87,
+            79.13
+          ],
+          "color": "#33658A"
+        },
+        {
+          "name": "teacher reference",
+          "values": [
+            83.49,
+            83.49,
+            83.49,
+            83.49,
+            83.49
+          ],
+          "color": "#5E548E"
+        }
+      ]
+    },
+    {
+      "kind": "scatter",
+      "title": "(b) Accuracy versus parameter count",
+      "x_label": "Parameters (log scale)",
+      "y_label": "SST-2 dev accuracy (%)",
+      "x_scale": "log",
+      "points": [
+        {
+          "x": 4337026,
+          "y": 77.98,
+          "label": "",
+          "size": 32,
+          "color": "#6C757D"
+        },
+        {
+          "x": 4337026,
+          "y": 79.93,
+          "label": "L2-H128 Logit",
+          "size": 62,
+          "color": "#33658A"
+        },
+        {
+          "x": 4337026,
+          "y": 79.01,
+          "label": "",
+          "size": 32,
+          "color": "#2A9D8F"
+        },
+        {
+          "x": 4337026,
+          "y": 78.67,
+          "label": "",
+          "size": 32,
+          "color": "#E09F3E"
+        },
+        {
+          "x": 4337026,
+          "y": 79.82,
+          "label": "",
+          "size": 32,
+          "color": "#C83E4D"
+        },
+        {
+          "x": 9493250,
+          "y": 78.1,
+          "label": "",
+          "size": 32,
+          "color": "#6C757D"
+        },
+        {
+          "x": 9493250,
+          "y": 79.59,
+          "label": "L2-H256 Logit",
+          "size": 46,
+          "color": "#33658A"
+        },
+        {
+          "x": 9493250,
+          "y": 76.95,
+          "label": "",
+          "size": 32,
+          "color": "#2A9D8F"
+        },
+        {
+          "x": 9493250,
+          "y": 77.87,
+          "label": "",
+          "size": 32,
+          "color": "#E09F3E"
+        },
+        {
+          "x": 9493250,
+          "y": 79.13,
+          "label": "",
+          "size": 32,
+          "color": "#C83E4D"
+        },
+        {
+          "x": 11072770,
+          "y": 75.69,
+          "label": "",
+          "size": 32,
+          "color": "#6C757D"
+        },
+        {
+          "x": 11072770,
+          "y": 77.87,
+          "label": "",
+          "size": 32,
+          "color": "#33658A"
+        },
+        {
+          "x": 11072770,
+          "y": 78.44,
+          "label": "",
+          "size": 32,
+          "color": "#2A9D8F"
+        },
+        {
+          "x": 11072770,
+          "y": 78.21,
+          "label": "",
+          "size": 32,
+          "color": "#E09F3E"
+        },
+        {
+          "x": 11072770,
+          "y": 79.36,
+          "label": "L4-H256 Combined",
+          "size": 46,
+          "color": "#C83E4D"
+        },
+        {
+          "x": 28764674,
+          "y": 83.49,
+          "label": "teacher",
+          "size": 84,
+          "color": "#5E548E"
+        }
+      ],
+      "connect_in_x_order": false
+    },
+    {
+      "kind": "line",
+      "title": "(c) Dev accuracy convergence",
+      "x_label": "Epoch",
+      "y_label": "SST-2 dev accuracy (%)",
+      "series": [
+        {
+          "name": "CE only",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            75.23,
+            77.41,
+            77.29,
+            78.1
+          ],
+          "color": "#6C757D"
+        },
+        {
+          "name": "Logit KD",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            74.89,
+            77.87,
+            78.44,
+            79.59
+          ],
+          "color": "#33658A"
+        },
+        {
+          "name": "Hidden KD",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            71.56,
+            76.15,
+            76.83,
+            76.95
+          ],
+          "color": "#2A9D8F"
+        },
+        {
+          "name": "Attention KD",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            77.18,
+            76.38,
+            77.75,
+            77.87
+          ],
+          "color": "#E09F3E"
+        },
+        {
+          "name": "Combined KD",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            76.49,
+            78.21,
+            79.13,
+            79.01
+          ],
+          "color": "#C83E4D"
+        },
+        {
+          "name": "teacher",
+          "x": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "y": [
+            83.49,
+            83.49,
+            83.49,
+            83.49
+          ],
+          "color": "#5E548E",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "kind": "heatmap",
+      "title": "(d) Logit-KD temperature \u00d7 alpha sweep",
+      "x_label": "Temperature",
+      "y_label": "Distillation weight \u03b1",
+      "x_labels": [
+        "2",
+        "4",
+        "8"
+      ],
+      "y_labels": [
+        "0.3",
+        "0.7"
+      ],
+      "matrix": [
+        [
+          79.47,
+          78.44,
+          78.67
+        ],
+        [
+          79.36,
+          79.59,
+          79.93
+        ]
+      ],
+      "value_format": ".1f"
+    },
+    {
+      "kind": "twin",
+      "title": "(e) Batch-1 latency and accelerator throughput",
+      "x_label": "Model",
+      "y_label": "CPU latency, batch 1 (ms)",
+      "y2_label": "Throughput (examples/s)",
+      "groups": [
+        "L2-H128",
+        "L2-H256",
+        "L4-H256",
+        "teacher L4-H512"
+      ],
+      "bars": {
+        "name": "CPU latency",
+        "values": [
+          0.52,
+          1.131,
+          1.622,
+          4.073
+        ],
+        "color": "#33658A"
+      },
+      "line": {
+        "name": "accelerator throughput",
+        "values": [
+          18950.0,
+          10520.0,
+          6704.0,
+          2326.0
+        ],
+        "color": "#C83E4D"
+      }
+    },
+    {
+      "kind": "line",
+      "title": "(f) Teacher\u2013baseline accuracy gap closed",
+      "x_label": "Student parameters (log scale)",
+      "y_label": "Gap closed vs CE baseline (%)",
+      "x_scale": "log",
+      "series": [
+        {
+          "name": "Logit KD",
+          "x": [
+            4337026,
+            9493250,
+            11072770
+          ],
+          "y": [
+            35.42,
+            27.66,
+            27.94
+          ],
+          "color": "#33658A"
+        },
+        {
+          "name": "Hidden KD",
+          "x": [
+            4337026,
+            9493250,
+            11072770
+          ],
+          "y": [
+            18.75,
+            -21.28,
+            35.29
+          ],
+          "color": "#2A9D8F"
+        },
+        {
+          "name": "Attention KD",
+          "x": [
+            4337026,
+            9493250,
+            11072770
+          ],
+          "y": [
+            12.5,
+            -4.255,
+            32.35
+          ],
+          "color": "#E09F3E"
+        },
+        {
+          "name": "Combined KD",
+          "x": [
+            4337026,
+            9493250,
+            11072770
+          ],
+          "y": [
+            33.33,
+            19.15,
+            47.06
+          ],
+          "color": "#C83E4D"
+        }
+      ]
+    }
+  ]
+}
